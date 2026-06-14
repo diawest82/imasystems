@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import QuantumSafeIndicator from '@/components/QuantumSafeIndicator.jsx';
 import { api } from '@/lib/api';
 import { auth } from '@/lib/auth';
 
@@ -25,9 +24,7 @@ export default function AdminLogin() {
       auth.setUser({ username: response.data.username });
       router.push('/admin');
     } catch (err) {
-      console.error('Login error:', err);
-      const errorMessage = err.response?.data?.detail || err.message || 'Invalid username or password';
-      setError(errorMessage);
+      setError(err.response?.data?.detail || 'Invalid username or password');
     } finally {
       setLoading(false);
     }
@@ -45,9 +42,6 @@ export default function AdminLogin() {
             <p style={{ color: 'var(--gray)', fontSize: '0.95rem' }}>
               Admin Portal
             </p>
-            <div style={{ marginTop: 'var(--spacing-lg)', display: 'flex', justifyContent: 'center' }}>
-              <QuantumSafeIndicator label="Quantum-Safe Login" />
-            </div>
           </div>
 
           {/* Error Alert */}

@@ -4,42 +4,22 @@
    Inspired by: Stripe, Figma, Vercel
    ============================================================================= */
 
-/* CSS Variables - ENHANCED CRISP PALETTE */
+/* CSS Variables */
 :root {
-  /* Colors - Premium Refined Palette */
-  --color-deep-ink: #0a0d1a;
-  --color-midnight: #0f1427;
-  --color-slate: #1a1f35;
-  --color-cyan-bright: #00e5ff;
-  --color-ocean: #0099dd;
-  --color-emerald: #00d47f;
-  --color-slate-gray: #4a5568;
-  --color-white: #ffffff;
-  --color-light-gray: #f0f2f5;
-  --color-medium-gray: #b0b5bc;
-  --color-dark-gray: #6b7280;
+  /* Colors - Modern Startup Palette */
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #fafafa;
+  --border: #e5e5e5;
+  --accent: #3b82f6;
+  --accent-dark: #1d4ed8;
+  --accent-light: #60a5fa;
 
-  /* Text Colors - Enhanced Contrast */
-  --text-primary: #ffffff;           /* Crisp white */
-  --text-secondary: #d1d5db;         /* Brighter secondary */
-  --text-tertiary: #9ca3af;          /* Readable tertiary */
-  --bg-primary: #0a0d1a;
-  --bg-secondary: #0f1427;
-  --bg-tertiary: #1a1f35;
-  --border: #2d3748;
-  --accent: #00e5ff;
-  --accent-secondary: #0099dd;
-  --accent-tertiary: #00d47f;
-  
-  /* Glow Effects - Crisper */
-  --glow-cyan: 0 0 24px rgba(0, 229, 255, 0.35);
-  --glow-blue: 0 0 24px rgba(0, 153, 221, 0.30);
-  --glow-emerald: 0 0 24px rgba(0, 212, 127, 0.25);
-
-  /* Typography - Premium */
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Syne', 'Georgia', serif;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-base: 16px;
@@ -48,7 +28,6 @@
   --font-size-2xl: 24px;
   --font-size-3xl: 32px;
   --font-size-4xl: 48px;
-  --font-size-5xl: 56px;
 
   /* Spacing - 8px base unit */
   --spacing-xs: 4px;
@@ -60,11 +39,10 @@
   --spacing-3xl: 64px;
   --spacing-4xl: 80px;
 
-  /* Effects - Refined Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.18);
-  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.20);
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
   --transition-base: 200ms ease-in-out;
   --transition-slow: 300ms ease-in-out;
 
@@ -109,15 +87,13 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-serif);
   font-weight: 700;
   line-height: 1.3;
   color: var(--text-primary);
-  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: 56px;
+  font-size: var(--font-size-4xl);
   margin-bottom: var(--spacing-md);
 }
 
@@ -412,24 +388,6 @@ label {
   margin-bottom: var(--spacing-sm);
 }
 
-.admin-container {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-2xl);
-  box-shadow: var(--shadow-md);
-}
-
-.admin-sidebar-item a {
-  transition: all var(--transition-base);
-}
-
-.admin-sidebar-item a:hover {
-  background: rgba(0, 229, 255, 0.08);
-  color: var(--text-primary);
-  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.2);
-}
-
 /* Login Page */
 .login-container {
   display: flex;
@@ -707,161 +665,5 @@ tr:hover {
 
   .nav {
     font-size: var(--font-size-sm);
-  }
-}
-/* =============================================================================
-   INTERACTIVE MICRO-INTERACTIONS & ANIMATIONS
-   Enhanced user experience with subtle transitions
-   ============================================================================= */
-
-/* Button & Link Interactions */
-button,
-.btn-admin,
-a[role="button"],
-.btn-primary,
-.btn-secondary {
-  transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
-}
-
-button:hover,
-.btn-admin:hover,
-a[role="button"]:hover,
-.btn-primary:hover,
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2);
-}
-
-button:active,
-.btn-admin:active,
-a[role="button"]:active,
-.btn-primary:active,
-.btn-secondary:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 12px rgba(0, 229, 255, 0.15);
-}
-
-/* Card Hover Effects */
-.patent-card,
-.card,
-.feature-card,
-.section-card {
-  transition: all var(--transition-base);
-  transform: translateZ(0);
-}
-
-.patent-card:hover,
-.card:hover,
-.feature-card:hover,
-.section-card:hover {
-  transform: translateY(-8px) translateZ(0);
-  box-shadow: 0 16px 40px rgba(0, 229, 255, 0.1);
-  border-color: rgba(0, 229, 255, 0.3);
-}
-
-/* Link Hover Effects */
-a:not(.nav-active):not([role="button"]) {
-  transition: color var(--transition-base), text-decoration var(--transition-base);
-}
-
-a:not(.nav-active):not([role="button"]):hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
-
-/* Form Input Interactions */
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
-  transition: all var(--transition-base);
-}
-
-input::placeholder,
-textarea::placeholder {
-  transition: color var(--transition-base);
-}
-
-input:focus::placeholder,
-textarea:focus::placeholder {
-  color: transparent;
-}
-
-/* Smooth Page Transitions */
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-main {
-  animation: pageEnter 0.4s ease-out;
-}
-
-/* Section Reveal Animation */
-@keyframes sectionReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-section {
-  animation: sectionReveal 0.5s ease-out backwards;
-}
-
-section:nth-child(1) {
-  animation-delay: 0s;
-}
-
-section:nth-child(2) {
-  animation-delay: 0.1s;
-}
-
-section:nth-child(3) {
-  animation-delay: 0.2s;
-}
-
-section:nth-child(4) {
-  animation-delay: 0.3s;
-}
-
-section:nth-child(5) {
-  animation-delay: 0.4s;
-}
-
-/* Smooth Scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Focus Visible for Accessibility */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Reduced Motion Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
