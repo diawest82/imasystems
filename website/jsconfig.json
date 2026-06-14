@@ -9,8 +9,7 @@
       "@/components/*": ["./components/*"]
     },
     "jsx": "preserve",
-    "incremental": true,
-    "moduleResolution": "node"
+    "incremental": true
   },
   "include": ["next.env.d.ts", "**/*.js", "**/*.jsx"],
   "exclude": ["node_modules"]
